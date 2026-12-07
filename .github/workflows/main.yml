@@ -37,6 +37,7 @@ jobs:
           open(p, 'w').write(s)
           EOF
           sed -i 's/flutter.minSdkVersion/24/' android/app/build.gradle*
+          echo "kotlin.jvm.target.validation.mode=warning" >> android/gradle.properties
 
       - name: Build APK
         run: flutter build apk --release
